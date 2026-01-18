@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Zen | AI Workshop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-purple: #A855F7;
+            --neon-blue: #3B82F6;
+            --neon-pink: #EC4899;
+            --neon-green: #10B981;
+            --dark-bg: #0F0F1A;
+            --dark-card: #1A1A2E;
+            --text-light: #F8FAFC;
+            --text-muted: #94A3B8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            min-height: 100vh;
+            padding: 3rem 4rem;
+            animation: slideIn 0.4s ease-out;
+            background: var(--dark-bg);
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 20px var(--neon-purple)); }
+            50% { filter: drop-shadow(0 0 40px var(--neon-blue)); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--neon-purple);
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 800px;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .big-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .emoji-big {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .qr-placeholder {
+            width: 280px;
+            height: 280px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            font-size: 1.2rem;
+            color: var(--dark-bg);
+            font-weight: 600;
+            box-shadow: 0 0 60px rgba(168, 85, 247, 0.3);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 1000px;
+        }
+
+        .choice-card {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: left;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 40px rgba(168, 85, 247, 0.2);
+        }
+
+        .choice-card.blue:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.2);
+        }
+
+        .choice-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .choice-card p {
+            font-size: 1.1rem;
+            margin-top: 1rem;
+        }
+
+        .choice-card .examples {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .formula-container {
+            background: var(--dark-card);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .formula-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .formula-step:hover {
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content p {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .vs-container {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            max-width: 900px;
+        }
+
+        .vs-box {
+            flex: 1;
+            background: var(--dark-card);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: left;
+        }
+
+        .vs-box.bad {
+            border: 2px solid #EF4444;
+        }
+
+        .vs-box.good {
+            border: 2px solid var(--neon-green);
+        }
+
+        .vs-box h4 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .vs-box.bad h4 { color: #EF4444; }
+        .vs-box.good h4 { color: var(--neon-green); }
+
+        .vs-box code {
+            display: block;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .vs-divider {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .timer-display {
+            font-family: 'Space Grotesk', monospace;
+            font-size: 8rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            text-shadow: 0 0 40px rgba(16, 185, 129, 0.5);
+        }
+
+        .reminder-box {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            border-radius: 16px;
+            padding: 2rem 3rem;
+            margin-top: 2rem;
+            max-width: 700px;
+        }
+
+        .reminder-box p {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .checklist {
+            text-align: left;
+            max-width: 600px;
+            margin-top: 2rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: var(--dark-card);
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        .checklist-item .check {
+            width: 30px;
+            height: 30px;
+            border: 2px solid var(--neon-green);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-green);
+            font-weight: bold;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 900px;
+        }
+
+        .resource-card {
+            background: var(--dark-card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .resource-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .resource-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .nav-hint {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-blue));
+            transition: width 0.3s ease;
+        }
+
+        .tag {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--neon-purple);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0.25rem;
+        }
+
+        .highlight {
+            color: var(--neon-purple);
+            font-weight: 600;
+        }
+
+        .build-slide {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .build-slide h1 {
+            font-size: 6rem;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 2rem; }
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .vs-container { flex-direction: column; }
+            .resources-grid { grid-template-columns: 1fr; }
+            .big-text { font-size: 4rem; }
+            .timer-display { font-size: 5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active" data-slide="1">
+        <div class="emoji-big">🧘‍♂️✨</div>
+        <h1>Digital Zen</h1>
+        <p class="subtitle">Build Your Own Self-Care Tool with AI</p>
+        <p style="margin-top: 2rem; font-size: 1.2rem;">In the next 45 minutes, you're going to create something real.<br>Something you can keep. Something you can share.</p>
+        <div style="margin-top: 2rem;">
+            <span class="tag">No coding experience needed</span>
+            <span class="tag">You keep what you build</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: Pre-Survey -->
+    <div class="slide" data-slide="2">
+        <h2>First Things First</h2>
+        <p class="subtitle">Quick survey — takes 2 minutes</p>
+        <img src="Pre_Survey_QR.png" alt="Pre-Survey QR Code" style="width: 280px; height: 280px; border-radius: 20px; margin: 2rem auto; box-shadow: 0 0 60px rgba(168, 85, 247, 0.3);">
+        <p style="font-size: 1.2rem;">Scan with your phone camera or go to:<br><strong style="color: var(--neon-purple);">[SURVEY LINK]</strong></p>
+    </div>
+
+    <!-- Slide 3: Consumer vs Creator -->
+    <div class="slide" data-slide="3">
+        <h2>Here's the thing...</h2>
+        <div class="vs-container">
+            <div class="vs-box bad">
+                <h4>❌ Consumer Mode</h4>
+                <code>Scrolling TikTok for hours<br>Watching other people's stuff<br>AI does everything for me</code>
+            </div>
+            <div class="vs-divider">→</div>
+            <div class="vs-box good">
+                <h4>✓ Creator Mode</h4>
+                <code>Making your own content<br>Building things you can share<br>AI is your assistant</code>
+            </div>
+        </div>
+        <p style="margin-top: 2rem;">Today, you switch modes.</p>
+    </div>
+
+    <!-- Slide 4: What's Possible -->
+    <div class="slide" data-slide="4">
+        <h2>What's Possible in 5 Minutes</h2>
+        <p class="subtitle">Things that used to take weeks (or $$$$)</p>
+        <div class="resources-grid" style="margin-top: 2rem;">
+            <div class="resource-card">
+                <div class="icon">🎮</div>
+                <h4>A Playable Game</h4>
+                <p>Your own arcade game you can share with friends</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">🎵</div>
+                <h4>A Beat Machine</h4>
+                <p>Make beats and loops with your own sounds</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">🌐</div>
+                <h4>A Website</h4>
+                <p>Portfolio, business page, or anything you want</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">🎨</div>
+                <h4>AI Art</h4>
+                <p>Visualize your future dorm, graduation, dream life</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">💆</div>
+                <h4>A Wellness App</h4>
+                <p>Breathing timer, gratitude journal, daily hype</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">🔮</div>
+                <h4>Dream Interpreter</h4>
+                <p>Type your dream, get the meaning</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: The Secret Formula -->
+    <div class="slide" data-slide="5">
+        <h2>The Secret 🔑</h2>
+        <p class="subtitle">The difference between meh results and amazing results</p>
+        <div class="vs-container">
+            <div class="vs-box bad">
+                <h4>Basic Prompt</h4>
+                <code>"Make me a website"</code>
+            </div>
+            <div class="vs-divider">vs</div>
+            <div class="vs-box good">
+                <h4>Golden Prompt</h4>
+                <code>"You are a web designer. Create a personal portfolio website for a high school student interested in music production. Use dark mode colors, neon accents, and include sections for my beats, bio, and contact."</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Golden Prompt Formula -->
+    <div class="slide" data-slide="6">
+        <h2>The Golden Prompt Formula</h2>
+        <div class="formula-container">
+            <div class="formula-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>ROLE — Who is the AI?</h4>
+                    <p>"You are an expert web developer..." or "You are a music producer..."</p>
+                </div>
+            </div>
+            <div class="formula-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>TASK — What do you want?</h4>
+                    <p>"Create a breathing timer app that..." or "Build a beat machine with..."</p>
+                </div>
+            </div>
+            <div class="formula-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>STYLE — How should it look/feel?</h4>
+                    <p>"Use neon colors, dark background, make it feel like a video game..."</p>
+                </div>
+            </div>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 1.2rem;"><span class="highlight">Pro tip:</span> Be specific. Ask for 50 ideas, not 5.</p>
+    </div>
+
+    <!-- Slide 7: Choose Your Path -->
+    <div class="slide" data-slide="7">
+        <h2>Choose Your Path</h2>
+        <p class="subtitle">Pick one. Build it. Keep it.</p>
+        <div class="card-grid">
+            <div class="choice-card">
+                <h3>🛠️ The Builder</h3>
+                <p>Build a real, working app — no coding required. You describe it, AI builds it.</p>
+                <div class="examples">
+                    <strong>Ideas:</strong> Breathing bubble, motivation generator, study timer, daily compliment app, decision maker, vent box
+                </div>
+            </div>
+            <div class="choice-card blue">
+                <h3>🎨 The Visionary</h3>
+                <p>Create stunning visuals of your future life. Dream it, see it, believe it.</p>
+                <div class="examples">
+                    <strong>Ideas:</strong> Future dorm room, graduation day selfie, dream job office, superhero avatar, album cover
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Let's Build -->
+    <div class="slide build-slide" data-slide="8">
+        <h1>🚀 BUILD TIME</h1>
+        <p class="subtitle">You have 25 minutes. Go.</p>
+        <div class="reminder-box">
+            <p>🎯 Remember: ROLE + TASK + STYLE = Golden Prompt</p>
+        </div>
+        <p style="margin-top: 2rem; font-size: 1.2rem;">Stuck? Raise your hand. We'll help you get unstuck.</p>
+    </div>
+
+    <!-- Slide 9: 10 Minute Check-In -->
+    <div class="slide" data-slide="9">
+        <div class="emoji-big">⏱️</div>
+        <h2>Quick Check-In</h2>
+        <div class="timer-display">15:00</div>
+        <p class="subtitle">15 minutes left!</p>
+        <div class="reminder-box">
+            <p>🎯 You're building something YOU can keep and share.<br>If it's not working, tell the AI: "That didn't work, try a different approach."</p>
+        </div>
+    </div>
+
+    <!-- Slide 10: 5 Minute Warning -->
+    <div class="slide" data-slide="10">
+        <div class="emoji-big">🔥</div>
+        <h2>Final Stretch!</h2>
+        <div class="timer-display">5:00</div>
+        <p class="subtitle">Wrap it up — we're about to share!</p>
+        <div class="checklist">
+            <div class="checklist-item">
+                <div class="check">✓</div>
+                <span>Does it work?</span>
+            </div>
+            <div class="checklist-item">
+                <div class="check">✓</div>
+                <span>Would you show this to a friend?</span>
+            </div>
+            <div class="checklist-item">
+                <div class="check">✓</div>
+                <span>Save/screenshot your creation!</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Gallery Walk -->
+    <div class="slide" data-slide="11">
+        <div class="emoji-big">👀</div>
+        <h2>Gallery Walk</h2>
+        <p class="subtitle">Turn your screen to face the aisle (or swap with your neighbor)</p>
+        <div class="checklist" style="margin-top: 2rem;">
+            <div class="checklist-item">
+                <div class="check">1</div>
+                <span>Walk around and check out what others made</span>
+            </div>
+            <div class="checklist-item">
+                <div class="check">2</div>
+                <span>Try someone else's app / look at their vision board</span>
+            </div>
+            <div class="checklist-item">
+                <div class="check">3</div>
+                <span>If you see something cool, ask: "What prompt did you use?"</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: The Big Idea -->
+    <div class="slide" data-slide="12">
+        <h2>What You Just Did</h2>
+        <p class="subtitle">In 45 minutes, you went from consumer to creator.</p>
+        <div class="vs-container" style="margin-top: 2rem;">
+            <div class="resource-card" style="flex: 1;">
+                <div class="icon">📱</div>
+                <h4>Before</h4>
+                <p style="font-size: 1rem;">AI does stuff for me</p>
+            </div>
+            <div style="font-size: 3rem; color: var(--neon-green);">→</div>
+            <div class="resource-card" style="flex: 1;">
+                <div class="icon">🔨</div>
+                <h4>After</h4>
+                <p style="font-size: 1rem;">I create WITH AI</p>
+            </div>
+        </div>
+        <p style="margin-top: 2rem; font-size: 1.3rem;"><span class="highlight">This technology lets you do things you thought were out of reach.</span></p>
+    </div>
+
+    <!-- Slide 13: Take It With You -->
+    <div class="slide" data-slide="13">
+        <h2>Take It With You</h2>
+        <p class="subtitle">Everything you need to keep building</p>
+        <img src="Resources_QR.png" alt="Resources QR Code" style="width: 280px; height: 280px; border-radius: 20px; margin: 2rem auto; box-shadow: 0 0 60px rgba(168, 85, 247, 0.3);">
+        <div class="resources-grid" style="margin-top: 1rem;">
+            <div class="resource-card">
+                <div class="icon">📋</div>
+                <h4>30+ Prompts</h4>
+                <p>Ready-to-use templates</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">🔑</div>
+                <h4>Golden Formula</h4>
+                <p>Role + Task + Style</p>
+            </div>
+            <div class="resource-card">
+                <div class="icon">💬</div>
+                <h4>Questions?</h4>
+                <p>kevin@douglassleadershipacademy.org</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 14: Post-Survey -->
+    <div class="slide" data-slide="14">
+        <h2>One Last Thing</h2>
+        <p class="subtitle">Quick survey — help me make this better</p>
+        <img src="Post_Survey_QR.png" alt="Post-Survey QR Code" style="width: 280px; height: 280px; border-radius: 20px; margin: 2rem auto; box-shadow: 0 0 60px rgba(168, 85, 247, 0.3);">
+        <p style="font-size: 1.2rem;">Scan with your phone camera or go to:<br><strong style="color: var(--neon-purple);">[SURVEY LINK]</strong></p>
+    </div>
+
+    <!-- Slide 15: Thanks -->
+    <div class="slide" data-slide="15">
+        <div class="emoji-big">🙏</div>
+        <h1>Thanks!</h1>
+        <p class="subtitle">Now go build something.</p>
+        <p style="margin-top: 2rem; font-size: 1.1rem; color: var(--text-muted);">Kevin Tusiime · kevin@douglassleadershipacademy.org</p>
+        <div style="margin-top: 2rem;">
+            <span class="tag">Consumer → Creator</span>
+            <span class="tag">Role + Task + Style</span>
+            <span class="tag">Keep building</span>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">15</span>
+    </div>
+    
+    <div class="nav-hint">
+        ← → to navigate
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+        
+        document.getElementById('total').textContent = totalSlides;
+
+        function updateProgress() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current').textContent = currentSlide + 1;
+            updateProgress();
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Click navigation
+        document.addEventListener('click', (e) => {
+            const x = e.clientX;
+            const width = window.innerWidth;
+            if (x > width / 2) {
+                nextSlide();
+            } else {
+                prevSlide();
+            }
+        });
+
+        // Touch navigation
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+            }
+        });
+
+        updateProgress();
+    </script>
+</body>
+</html>
