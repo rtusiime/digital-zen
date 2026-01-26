@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Zen Prompt Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--purple:#A855F7;--blue:#3B82F6;--pink:#EC4899;--green:#10B981;--orange:#F97316;--dark:#0F0F1A;--card:#1A1A2E;--light:#F8FAFC;--muted:#94A3B8}
+        body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--light);line-height:1.6}
+        .header{background:linear-gradient(135deg,var(--card),var(--dark));padding:2rem 1.5rem;text-align:center;border-bottom:1px solid rgba(168,85,247,0.3);position:sticky;top:0;z-index:100}
+        .header h1{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;background:linear-gradient(135deg,var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.25rem}
+        .header p{color:var(--muted);font-size:0.9rem}
+        .formula{background:linear-gradient(135deg,var(--purple),var(--blue));max-width:600px;margin:1.5rem auto;padding:1rem 1.5rem;border-radius:12px;text-align:center}
+        .formula h2{font-size:1rem;margin-bottom:0.25rem}
+        .formula p{font-size:0.85rem;opacity:0.95}
+        .formula code{background:rgba(255,255,255,0.2);padding:0.15rem 0.4rem;border-radius:4px;font-family:monospace}
+        .nav{display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;padding:0.75rem;background:var(--card)}
+        .nav a{color:var(--muted);text-decoration:none;padding:0.4rem 0.8rem;border-radius:16px;font-size:0.8rem;transition:all 0.2s}
+        .nav a:hover{background:rgba(168,85,247,0.2);color:var(--purple)}
+        .container{max-width:800px;margin:0 auto;padding:1.5rem}
+        .category{margin-bottom:2.5rem}
+        .cat-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:2px solid var(--card)}
+        .cat-icon{font-size:1.5rem}
+        .cat-title{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:600}
+        .cat-desc{color:var(--muted);font-size:0.85rem}
+        .prompt{background:var(--card);border-radius:12px;padding:1.25rem;margin-bottom:1rem;border-left:4px solid var(--purple)}
+        .prompt.blue{border-left-color:var(--blue)}
+        .prompt.green{border-left-color:var(--green)}
+        .prompt.pink{border-left-color:var(--pink)}
+        .prompt.orange{border-left-color:var(--orange)}
+        .prompt-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem}
+        .prompt-name{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:0.5rem}
+        .num{background:rgba(168,85,247,0.2);color:var(--purple);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700}
+        .tag{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:10px;background:rgba(16,185,129,0.2);color:var(--green)}
+        .tag.art{background:rgba(236,72,153,0.2);color:var(--pink)}
+        .tag.chat{background:rgba(59,130,246,0.2);color:var(--blue)}
+        .prompt-desc{color:var(--muted);font-size:0.85rem;margin-bottom:0.75rem}
+        .prompt-text{background:rgba(0,0,0,0.3);border-radius:8px;padding:1rem;font-family:monospace;font-size:0.8rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+        .copy-btn{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(168,85,247,0.15);color:var(--purple);border:none;padding:0.5rem 1rem;border-radius:6px;font-size:0.8rem;font-weight:600;cursor:pointer;margin-top:0.75rem;transition:all 0.2s}
+        .copy-btn:hover{background:rgba(168,85,247,0.25)}
+        .copy-btn.copied{background:rgba(16,185,129,0.2);color:var(--green)}
+        .tip{background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(59,130,246,0.1));border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:1rem;margin:1.5rem 0}
+        .tip h3{color:var(--green);font-size:0.9rem;margin-bottom:0.4rem}
+        .tip p{color:var(--muted);font-size:0.85rem}
+        .footer{text-align:center;padding:2rem;background:var(--card);margin-top:2rem}
+        .footer p{color:var(--muted);font-size:0.85rem;margin-bottom:0.3rem}
+        .footer a{color:var(--purple);text-decoration:none}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Digital Zen Prompts</h1>
+        <p>25+ ready-to-use prompts for building with AI</p>
+    </div>
+    <nav class="nav">
+        <a href="#builder">Builder</a>
+        <a href="#visionary">Visionary</a>
+        <a href="#mindset">Mindset</a>
+        <a href="#power">Power User</a>
+    </nav>
+    <div class="formula">
+        <h2>The Golden Prompt Formula</h2>
+        <p><code>ROLE</code> + <code>TASK</code> + <code>STYLE</code></p>
+    </div>
+    <div class="container">
+
+        <section class="category" id="builder">
+            <div class="cat-header">
+                <span class="cat-icon">🛠️</span>
+                <div>
+                    <div class="cat-title">The Builder Path</div>
+                    <div class="cat-desc">Build real apps with Claude - no coding needed</div>
+                </div>
+            </div>
+
+            <div class="prompt">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">1</span> Breathing Bubble</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">A calming animation to help you relax.</p>
+                <div class="prompt-text">You are an expert web developer and meditation guide.
+
+Create a "Breathing Bubble" app with:
+- A circle that expands for 4 seconds (Inhale)
+- Holds for 4 seconds
+- Shrinks for 4 seconds (Exhale)
+- Text showing "Inhale... Hold... Exhale..."
+
+Use calming blue/purple gradient background. Add a "I need a moment" button to start/stop.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt blue">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">2</span> Daily Hype Generator</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">Random compliments when you need a boost.</p>
+                <div class="prompt-text">You are a motivational coach and coder.
+
+Create "The Hype Button" app. When clicked, it shows a random high-energy compliment for a high school student working on their dreams.
+
+Use Cyberpunk style: neon green text on black, glowing button effect. Include 20+ different quotes.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt green">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">3</span> Focus Station</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">To-do list + Pomodoro timer dashboard.</p>
+                <div class="prompt-text">You are a UI/UX designer for productivity apps.
+
+Build a "Focus Station" dashboard with:
+1. Simple To-Do list (add and cross off items)
+2. Pomodoro timer (25 min work, 5 min break)
+3. Visual indicator showing work vs break mode
+
+Style: "Cozy Coffee Shop" - warm browns, cream colors, clean minimalist layout.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt pink">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">4</span> Vent Box</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">Type frustrations and watch them disappear.</p>
+                <div class="prompt-text">You are a mental health advocate and developer.
+
+Create a "Digital Venting" app:
+- Large text box to type frustrations
+- "Let it Go" button
+- When clicked, text dissolves/burns away into nothing
+- Animation should be slow and satisfying
+- Do NOT save the text anywhere
+
+Use dark, calming colors.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt orange">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">5</span> Decision Maker</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">Cannot decide? Let randomness choose.</p>
+                <div class="prompt-text">You are a game designer.
+
+Create "Help Me Choose" app:
+- Input 2-4 options (like Study, Nap, Walk)
+- Big "Decide For Me" button
+- Randomly picks one with confetti effects
+
+Style: Retro 8-bit video game aesthetic. Bright colors, pixel fonts.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">6</span> Drum Machine</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">Make beats with an interactive music maker.</p>
+                <div class="prompt-text">You are a music producer and web developer.
+
+Create an interactive drum machine:
+- 4-8 drum sounds (kick, snare, hi-hat, clap)
+- Each sound has 16 buttons for beats in a loop
+- Click button to toggle on/off
+- Play/Stop button and tempo slider
+
+Dark theme with neon accents. Buttons glow when active.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt blue">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">7</span> Gratitude Journal</div>
+                    <span class="tag">Claude Artifacts</span>
+                </div>
+                <p class="prompt-desc">Track what you are grateful for daily.</p>
+                <div class="prompt-text">You are a wellness app designer.
+
+Create a gratitude journal:
+- 3 input fields for "things I am grateful for"
+- Save button stores with today date
+- Shows past entries in scrollable list
+- Streak counter for consecutive days
+
+Soft calming colors (lavender, mint). Peaceful, encouraging feel.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+        </section>
+
+        <div class="tip">
+            <h3>Pro Tip</h3>
+            <p>If something does not work, do not start over! Say: "That did not work, try a different approach" or "Change the colors to..."</p>
+        </div>
+
+        <section class="category" id="visionary">
+            <div class="cat-header">
+                <span class="cat-icon">🎨</span>
+                <div>
+                    <div class="cat-title">The Visionary Path</div>
+                    <div class="cat-desc">Create AI images to visualize your future</div>
+                </div>
+            </div>
+
+            <div class="prompt pink">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">8</span> Future Dorm Room</div>
+                    <span class="tag art">Image Gen</span>
+                </div>
+                <p class="prompt-desc">Visualize your dream college space.</p>
+                <div class="prompt-text">Create a photorealistic image of my dream college dorm room:
+- Loft bed with cozy setup underneath
+- High-tech desk with dual monitors, RGB lighting
+- Shelves with books and personal items
+- Window with city skyline view
+
+Golden hour lighting (warm sunset). Style: Boho Chic meets Sci-Fi.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">9</span> Inner Strength Avatar</div>
+                    <span class="tag art">Image Gen</span>
+                </div>
+                <p class="prompt-desc">A superhero version of you.</p>
+                <div class="prompt-text">Create a 3D Pixar-style character representing "Confidence":
+- Superhero version of a high school student
+- Wearing hoodie and headphones
+- Standing in powerful pose
+- Glowing with inner energy
+
+Colors: vibrant purples and golds. Background: magical library with floating books.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt green">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">10</span> Dream Job Office</div>
+                    <span class="tag art">Image Gen</span>
+                </div>
+                <p class="prompt-desc">See yourself in your future career.</p>
+                <div class="prompt-text">Create a hyper-realistic image of my future office as a [YOUR DREAM JOB].
+
+Setting ideas:
+- Corner office overlooking New York City
+- Underwater marine biology lab
+- Music studio with gold records on walls
+- Game design studio with concept art everywhere
+
+8K resolution, cinematic lighting.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt blue">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">11</span> Stress to Art</div>
+                    <span class="tag art">Image Gen</span>
+                </div>
+                <p class="prompt-desc">Transform anxiety into abstract art.</p>
+                <div class="prompt-text">Create an abstract surrealist painting (Salvador Dali style).
+
+Theme: "Stress transforming into Success"
+- LEFT side: chaotic, dark, swirling shapes (anxiety)
+- Gradually morphing toward RIGHT
+- RIGHT side: bright, organized, colorful geometric shapes (peace)
+
+Oil painting style with visible brush strokes.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt orange">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">12</span> Graduation Selfie</div>
+                    <span class="tag art">Image Gen</span>
+                </div>
+                <p class="prompt-desc">Manifest your graduation day.</p>
+                <div class="prompt-text">Create a wide-angle "selfie" of a student at college graduation:
+- Smiling with pure joy
+- Cap and gown
+- Holding diploma up to camera
+- Stadium background (blurry)
+- Confetti in the air
+- Bright sunny day
+
+Photorealistic celebration moment.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt pink">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">13</span> Album Cover</div>
+                    <span class="tag art">Image Gen</span>
+                </div>
+                <p class="prompt-desc">Design your mixtape cover art.</p>
+                <div class="prompt-text">Create album cover for "[YOUR TITLE]"
+
+Vibe (pick one): Lo-fi chill beats / High-energy workout / Emotional RnB / Hard trap
+
+Style (pick one): Retro 80s neon / Anime aesthetic / Minimalist geometric / Graffiti street art
+
+Include artist name "[YOUR NAME]" in stylized font.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+        </section>
+
+        <section class="category" id="mindset">
+            <div class="cat-header">
+                <span class="cat-icon">🧠</span>
+                <div>
+                    <div class="cat-title">The Mindset Shifter</div>
+                    <div class="cat-desc">Reframe your thinking and build resilience</div>
+                </div>
+            </div>
+
+            <div class="prompt green">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">14</span> Roast vs Toast</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Get called out, then hyped up.</p>
+                <div class="prompt-text">You are a comedian like Kevin Hart who is also a supportive big sibling.
+
+I am feeling [YOUR FEELING] because I [WHAT HAPPENED].
+
+First, lightly "roast" me (funny, not mean).
+Then pivot to a "toast" - genuine pep talk about why I am going to be fine.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">15</span> Academic Hype Man</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Get pumped for studying like game day.</p>
+                <div class="prompt-text">You are an intense but loving sports coach.
+
+I have a [SUBJECT] test tomorrow and I am tired.
+
+1. Give me 3-step "pre-game routine" to wake up NOW
+2. Write a hype speech I can read in the mirror
+
+Use sports metaphors - studying is preparing for the championship!</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt blue">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">16</span> Goal Breakdown</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Turn overwhelming goals into tiny steps.</p>
+                <div class="prompt-text">You are an expert project manager.
+
+My goal is "[YOUR BIG GOAL]" but it feels too big and scary.
+
+Break it into 5 tiny steps I can do THIS WEEK.
+First step must take less than 5 minutes.
+Make each step so small I would feel silly NOT doing it.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt pink">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">17</span> Main Character Monologue</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">You are the hero of your own movie.</p>
+                <div class="prompt-text">You are a Hollywood screenwriter.
+
+I am at the "All is Lost" moment where everything feels wrong.
+
+Write me a voiceover monologue where I realize this struggle is just the training montage before I succeed.
+
+Make it epic - like when movie music swells and you know the hero is about to win.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt orange">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">18</span> Sleep Menu</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Custom wind-down routines for restless nights.</p>
+                <div class="prompt-text">You are a sleep scientist and wellness DJ.
+
+I cannot sleep - my brain will not shut off about [WHAT IS ON YOUR MIND].
+
+Create a "Sleep Menu" with 3 options:
+- Quick Fix (5 min)
+- Deep Relax (20 min)
+- Total Reset (1 hour)
+
+For each: activity + music/sound + breathing pattern.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt green">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">19</span> Confidence Builder</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Prepare for big moments with affirmations.</p>
+                <div class="prompt-text">You are a life coach for teenagers.
+
+I have [YOUR EVENT] and I am nervous about messing up.
+
+Give me:
+1. 3 things to say to myself DURING the event when nervous
+2. 5 affirmations for tonight before bed
+3. 1 physical "power pose" to do right before
+
+Make it natural, not cheesy.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+        </section>
+
+        <section class="category" id="power">
+            <div class="cat-header">
+                <span class="cat-icon">🚀</span>
+                <div>
+                    <div class="cat-title">Power User</div>
+                    <div class="cat-desc">Advanced techniques to level up</div>
+                </div>
+            </div>
+
+            <div class="prompt">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">20</span> Study Guide Maker</div>
+                    <span class="tag chat">Upload + Chat</span>
+                </div>
+                <p class="prompt-desc">Turn notes into complete study guides.</p>
+                <div class="prompt-text">[Upload picture of notes or PDF]
+
+I uploaded my [SUBJECT] notes. Please:
+1. Summarize the 5 most important concepts
+2. Create 10-question quiz (mix of types)
+3. Give answers separately
+4. Suggest what needs more study</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt blue">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">21</span> Iteration Master</div>
+                    <span class="tag">Any Tool</span>
+                </div>
+                <p class="prompt-desc">Evolve creations through multiple versions.</p>
+                <div class="prompt-text">After getting any result, try these follow-ups:
+
+"Change the color scheme to [NEW COLORS]"
+"Make it more [minimalist/chaotic/futuristic/cozy]"
+"Add [NEW FEATURE]"
+"Make the opposite style version"
+"Design it for [different audience]"
+
+See how far you can push one idea!</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt green">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">22</span> Interview Simulator</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Practice interviews with feedback.</p>
+                <div class="prompt-text">You are a tough but fair interviewer for [JOB/COLLEGE].
+
+Practice interview format:
+1. Ask ONE question at a time
+2. Wait for my response
+3. Give feedback: what worked, what to improve, better phrasing
+4. Then next question
+
+Start with: "Tell me about yourself."</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt pink">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">23</span> Debate Partner</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Prepare to argue any position.</p>
+                <div class="prompt-text">You are a championship debate coach.
+
+I need to argue [POSITION] on [TOPIC].
+
+Give me:
+1. 3 strongest arguments FOR (with evidence)
+2. 3 strongest arguments AGAINST (to prepare counters)
+3. Tough questions I might face
+4. Killer opening statement
+5. Powerful closing</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt orange">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">24</span> Explain Like I am 5</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Understand anything through simple explanations.</p>
+                <div class="prompt-text">You are the world best teacher.
+
+Explain [COMPLEX TOPIC] to me.
+
+Rules:
+- Zero jargon (define any technical terms immediately)
+- Use everyday analogies
+- Give a real-world example I can relate to
+- End with a simple memory trick
+
+First ask my current understanding level.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+
+            <div class="prompt">
+                <div class="prompt-head">
+                    <div class="prompt-name"><span class="num">25</span> Creative Collaborator</div>
+                    <span class="tag chat">Chat</span>
+                </div>
+                <p class="prompt-desc">Develop any idea with AI as partner.</p>
+                <div class="prompt-text">You are a creative partner who builds on ideas.
+
+My idea: [YOUR IDEA]
+
+Do not just say "that is cool." Push it:
+1. How to make it 10x BIGGER?
+2. Different angle I have not thought of?
+3. Smallest first step to make it real?
+4. What could go wrong and how to prevent it?
+5. Ask me 2 questions to develop it more.</div>
+                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+            </div>
+        </section>
+
+        <div class="tip">
+            <h3>Remember</h3>
+            <p>AI is not magic - it is a tool. YOU are the creator. The better you describe what you want, the better results you get. Be specific. Be creative. Keep iterating!</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Made with love for Upward Bound Rochester</p>
+        <p>Questions? <a href="mailto:kevin@douglassleadershipacademy.org">kevin@douglassleadershipacademy.org</a></p>
+        <p style="margin-top:0.75rem;opacity:0.5;font-size:0.75rem;">Digital Zen Workshop - January 2025</p>
+    </div>
+
+    <script>
+        function copyPrompt(btn){var t=btn.closest('.prompt').querySelector('.prompt-text').innerText;navigator.clipboard.writeText(t).then(function(){btn.innerHTML='Copied!';btn.classList.add('copied');setTimeout(function(){btn.innerHTML='Copy';btn.classList.remove('copied')},2000)})}
+        document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));var o=document.querySelector('.header').offsetHeight+document.querySelector('.nav').offsetHeight+20;window.scrollTo({top:t.offsetTop-o,behavior:'smooth'})})})
+    </script>
+</body>
+</html>
