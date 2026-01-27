@@ -3,563 +3,1597 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Zen Prompt Library</title>
+    <title>Upward Bound AI Toolkit</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
         :root{--purple:#A855F7;--blue:#3B82F6;--pink:#EC4899;--green:#10B981;--orange:#F97316;--dark:#0F0F1A;--card:#1A1A2E;--light:#F8FAFC;--muted:#94A3B8}
         body{font-family:'Inter',sans-serif;background:var(--dark);color:var(--light);line-height:1.6}
-        .header{background:linear-gradient(135deg,var(--card),var(--dark));padding:2rem 1.5rem;text-align:center;border-bottom:1px solid rgba(168,85,247,0.3);position:sticky;top:0;z-index:100}
-        .header h1{font-family:'Space Grotesk',sans-serif;font-size:1.8rem;background:linear-gradient(135deg,var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.25rem}
-        .header p{color:var(--muted);font-size:0.9rem}
-        .formula{background:linear-gradient(135deg,var(--purple),var(--blue));max-width:600px;margin:1.5rem auto;padding:1rem 1.5rem;border-radius:12px;text-align:center}
-        .formula h2{font-size:1rem;margin-bottom:0.25rem}
-        .formula p{font-size:0.85rem;opacity:0.95}
-        .formula code{background:rgba(255,255,255,0.2);padding:0.15rem 0.4rem;border-radius:4px;font-family:monospace}
-        .nav{display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;padding:0.75rem;background:var(--card)}
-        .nav a{color:var(--muted);text-decoration:none;padding:0.4rem 0.8rem;border-radius:16px;font-size:0.8rem;transition:all 0.2s}
-        .nav a:hover{background:rgba(168,85,247,0.2);color:var(--purple)}
-        .container{max-width:800px;margin:0 auto;padding:1.5rem}
-        .category{margin-bottom:2.5rem}
-        .cat-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:2px solid var(--card)}
-        .cat-icon{font-size:1.5rem}
-        .cat-title{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:600}
-        .cat-desc{color:var(--muted);font-size:0.85rem}
-        .prompt{background:var(--card);border-radius:12px;padding:1.25rem;margin-bottom:1rem;border-left:4px solid var(--purple)}
-        .prompt.blue{border-left-color:var(--blue)}
-        .prompt.green{border-left-color:var(--green)}
-        .prompt.pink{border-left-color:var(--pink)}
-        .prompt.orange{border-left-color:var(--orange)}
-        .prompt-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.75rem;flex-wrap:wrap;gap:0.5rem}
-        .prompt-name{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;display:flex;align-items:center;gap:0.5rem}
-        .num{background:rgba(168,85,247,0.2);color:var(--purple);width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700}
-        .tag{font-size:0.7rem;padding:0.2rem 0.6rem;border-radius:10px;background:rgba(16,185,129,0.2);color:var(--green)}
-        .tag.art{background:rgba(236,72,153,0.2);color:var(--pink)}
-        .tag.chat{background:rgba(59,130,246,0.2);color:var(--blue)}
-        .prompt-desc{color:var(--muted);font-size:0.85rem;margin-bottom:0.75rem}
-        .prompt-text{background:rgba(0,0,0,0.3);border-radius:8px;padding:1rem;font-family:monospace;font-size:0.8rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-        .copy-btn{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(168,85,247,0.15);color:var(--purple);border:none;padding:0.5rem 1rem;border-radius:6px;font-size:0.8rem;font-weight:600;cursor:pointer;margin-top:0.75rem;transition:all 0.2s}
+        .header{background:linear-gradient(135deg,var(--card),var(--dark));padding:3rem 1.5rem;text-align:center;border-bottom:1px solid rgba(168,85,247,0.3)}
+        .header h1{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;background:linear-gradient(135deg,var(--purple),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem}
+        .header p{color:var(--muted);font-size:1rem;max-width:600px;margin:0 auto}
+        .nav{display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;padding:1rem;background:var(--card);position:sticky;top:0;z-index:100}
+        .nav a{color:var(--muted);text-decoration:none;padding:0.5rem 1rem;border-radius:20px;font-size:0.85rem;transition:all 0.2s;border:1px solid transparent}
+        .nav a:hover,.nav a.active{background:rgba(168,85,247,0.2);color:var(--purple);border-color:rgba(168,85,247,0.3)}
+        .container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+
+        /* Gallery View */
+        .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-bottom:3rem}
+        .use-case-card{background:var(--card);border-radius:16px;padding:1.5rem;cursor:pointer;transition:all 0.3s;border:1px solid rgba(255,255,255,0.05)}
+        .use-case-card:hover{transform:translateY(-4px);border-color:rgba(168,85,247,0.3);box-shadow:0 10px 40px rgba(168,85,247,0.1)}
+        .card-category{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;opacity:0.7}
+        .card-category.academics{color:var(--blue)}
+        .card-category.career{color:var(--green)}
+        .card-category.builder{color:var(--purple)}
+        .card-category.personal{color:var(--pink)}
+        .card-title{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:600;margin-bottom:0.5rem}
+        .card-desc{color:var(--muted);font-size:0.9rem;line-height:1.5}
+        .card-meta{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap}
+        .meta-tag{font-size:0.7rem;padding:0.25rem 0.6rem;border-radius:12px;background:rgba(255,255,255,0.05)}
+
+        /* Category Headers */
+        .category-header{margin:3rem 0 1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--card)}
+        .category-header h2{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;display:flex;align-items:center;gap:0.75rem}
+        .category-header p{color:var(--muted);font-size:0.9rem;margin-top:0.25rem}
+
+        /* Detail View */
+        .use-case-detail{display:none;background:var(--card);border-radius:16px;padding:2rem;margin-bottom:2rem;border:1px solid rgba(168,85,247,0.2)}
+        .use-case-detail.active{display:block}
+        .detail-header{margin-bottom:2rem}
+        .back-btn{background:none;border:none;color:var(--purple);cursor:pointer;font-size:0.9rem;display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;padding:0.5rem 0}
+        .back-btn:hover{text-decoration:underline}
+        .detail-title{font-family:'Space Grotesk',sans-serif;font-size:2rem;margin-bottom:0.75rem}
+        .detail-desc{color:var(--muted);font-size:1rem;max-width:700px;line-height:1.7}
+        .detail-meta{display:flex;gap:1.5rem;margin-top:1.5rem;flex-wrap:wrap;padding:1rem;background:rgba(0,0,0,0.2);border-radius:8px}
+        .meta-item{font-size:0.85rem}
+        .meta-label{color:var(--muted);display:block;font-size:0.75rem;margin-bottom:0.25rem}
+
+        /* Steps */
+        .step{margin:2rem 0;padding:1.5rem;background:rgba(0,0,0,0.2);border-radius:12px}
+        .step-header{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+        .step-num{background:linear-gradient(135deg,var(--purple),var(--blue));color:white;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;flex-shrink:0}
+        .step-title{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600}
+        .step-content{margin-left:48px}
+        .step-content p{color:var(--muted);font-size:0.9rem;margin-bottom:1rem}
+
+        /* Prompt Box */
+        .prompt-box{background:var(--dark);border:1px solid rgba(168,85,247,0.3);border-radius:12px;padding:1.25rem;margin:1rem 0}
+        .prompt-box-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem}
+        .prompt-box-title{font-size:0.8rem;color:var(--purple);font-weight:600}
+        .copy-btn{background:rgba(168,85,247,0.15);color:var(--purple);border:none;padding:0.4rem 0.8rem;border-radius:6px;font-size:0.75rem;cursor:pointer;transition:all 0.2s}
         .copy-btn:hover{background:rgba(168,85,247,0.25)}
         .copy-btn.copied{background:rgba(16,185,129,0.2);color:var(--green)}
-        .tip{background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(59,130,246,0.1));border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:1rem;margin:1.5rem 0}
-        .tip h3{color:var(--green);font-size:0.9rem;margin-bottom:0.4rem}
-        .tip p{color:var(--muted);font-size:0.85rem}
-        .footer{text-align:center;padding:2rem;background:var(--card);margin-top:2rem}
-        .footer p{color:var(--muted);font-size:0.85rem;margin-bottom:0.3rem}
+        .prompt-text{font-family:'Monaco','Menlo',monospace;font-size:0.85rem;line-height:1.7;white-space:pre-wrap;color:var(--light)}
+
+        /* Response Box */
+        .response-box{background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.2);border-radius:12px;padding:1.25rem;margin:1rem 0}
+        .response-header{font-size:0.8rem;color:var(--green);font-weight:600;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+        .response-content{font-size:0.9rem;line-height:1.7;color:var(--light)}
+        .response-content h4{font-size:1rem;margin:1rem 0 0.5rem;color:var(--light)}
+        .response-content ul{margin-left:1.5rem;margin-bottom:1rem}
+        .response-content li{margin-bottom:0.5rem;color:var(--muted)}
+
+        /* Context Section */
+        .context-section{margin:1.5rem 0;padding:1rem;background:rgba(59,130,246,0.05);border:1px solid rgba(59,130,246,0.2);border-radius:8px}
+        .context-title{font-size:0.85rem;font-weight:600;color:var(--blue);margin-bottom:0.5rem}
+        .context-item{display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0;font-size:0.85rem;color:var(--muted)}
+        .context-icon{width:20px;height:20px;border-radius:4px;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;font-size:0.7rem}
+
+        /* Try Button */
+        .try-btn{display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;text-decoration:none;padding:0.75rem 1.5rem;border-radius:8px;font-weight:600;font-size:0.9rem;margin-top:1rem;transition:all 0.2s}
+        .try-btn:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(168,85,247,0.3)}
+
+        /* Footer */
+        .footer{text-align:center;padding:3rem;background:var(--card);margin-top:3rem}
+        .footer p{color:var(--muted);font-size:0.85rem;margin-bottom:0.5rem}
         .footer a{color:var(--purple);text-decoration:none}
+        .footer a:hover{text-decoration:underline}
+
+        /* Responsive */
+        @media(max-width:768px){
+            .header h1{font-size:1.8rem}
+            .gallery{grid-template-columns:1fr}
+            .detail-title{font-size:1.5rem}
+            .step-content{margin-left:0;margin-top:1rem}
+        }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>Digital Zen Prompts</h1>
-        <p>25+ ready-to-use prompts for building with AI</p>
+        <h1>Upward Bound AI Toolkit</h1>
+        <p>Step-by-step guides to use Claude for academics, college prep, building projects, and personal growth</p>
     </div>
+
     <nav class="nav">
-        <a href="#builder">Builder</a>
-        <a href="#visionary">Visionary</a>
-        <a href="#mindset">Mindset</a>
-        <a href="#power">Power User</a>
+        <a href="#academics" class="active">📚 Academics</a>
+        <a href="#career">🎯 College & Career</a>
+        <a href="#builder">🛠️ Builder</a>
+        <a href="#personal">💪 Personal Growth</a>
     </nav>
-    <div class="formula">
-        <h2>The Golden Prompt Formula</h2>
-        <p><code>ROLE</code> + <code>TASK</code> + <code>STYLE</code></p>
-    </div>
+
     <div class="container">
-
-        <section class="category" id="builder">
-            <div class="cat-header">
-                <span class="cat-icon">🛠️</span>
-                <div>
-                    <div class="cat-title">The Builder Path</div>
-                    <div class="cat-desc">Build real apps with Claude - no coding needed</div>
-                </div>
-            </div>
-
-            <div class="prompt">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">1</span> Breathing Bubble</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">A calming animation to help you relax.</p>
-                <div class="prompt-text">You are an expert web developer and meditation guide.
-
-Create a "Breathing Bubble" app with:
-- A circle that expands for 4 seconds (Inhale)
-- Holds for 4 seconds
-- Shrinks for 4 seconds (Exhale)
-- Text showing "Inhale... Hold... Exhale..."
-
-Use calming blue/purple gradient background. Add a "I need a moment" button to start/stop.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt blue">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">2</span> Daily Hype Generator</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">Random compliments when you need a boost.</p>
-                <div class="prompt-text">You are a motivational coach and coder.
-
-Create "The Hype Button" app. When clicked, it shows a random high-energy compliment for a high school student working on their dreams.
-
-Use Cyberpunk style: neon green text on black, glowing button effect. Include 20+ different quotes.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt green">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">3</span> Focus Station</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">To-do list + Pomodoro timer dashboard.</p>
-                <div class="prompt-text">You are a UI/UX designer for productivity apps.
-
-Build a "Focus Station" dashboard with:
-1. Simple To-Do list (add and cross off items)
-2. Pomodoro timer (25 min work, 5 min break)
-3. Visual indicator showing work vs break mode
-
-Style: "Cozy Coffee Shop" - warm browns, cream colors, clean minimalist layout.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt pink">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">4</span> Vent Box</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">Type frustrations and watch them disappear.</p>
-                <div class="prompt-text">You are a mental health advocate and developer.
-
-Create a "Digital Venting" app:
-- Large text box to type frustrations
-- "Let it Go" button
-- When clicked, text dissolves/burns away into nothing
-- Animation should be slow and satisfying
-- Do NOT save the text anywhere
-
-Use dark, calming colors.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt orange">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">5</span> Decision Maker</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">Cannot decide? Let randomness choose.</p>
-                <div class="prompt-text">You are a game designer.
-
-Create "Help Me Choose" app:
-- Input 2-4 options (like Study, Nap, Walk)
-- Big "Decide For Me" button
-- Randomly picks one with confetti effects
-
-Style: Retro 8-bit video game aesthetic. Bright colors, pixel fonts.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">6</span> Drum Machine</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">Make beats with an interactive music maker.</p>
-                <div class="prompt-text">You are a music producer and web developer.
-
-Create an interactive drum machine:
-- 4-8 drum sounds (kick, snare, hi-hat, clap)
-- Each sound has 16 buttons for beats in a loop
-- Click button to toggle on/off
-- Play/Stop button and tempo slider
-
-Dark theme with neon accents. Buttons glow when active.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt blue">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">7</span> Gratitude Journal</div>
-                    <span class="tag">Claude Artifacts</span>
-                </div>
-                <p class="prompt-desc">Track what you are grateful for daily.</p>
-                <div class="prompt-text">You are a wellness app designer.
-
-Create a gratitude journal:
-- 3 input fields for "things I am grateful for"
-- Save button stores with today date
-- Shows past entries in scrollable list
-- Streak counter for consecutive days
-
-Soft calming colors (lavender, mint). Peaceful, encouraging feel.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-        </section>
-
-        <div class="tip">
-            <h3>Pro Tip</h3>
-            <p>If something does not work, do not start over! Say: "That did not work, try a different approach" or "Change the colors to..."</p>
+        <!-- ACADEMICS SECTION -->
+        <div class="category-header" id="academics">
+            <h2>📚 Academics</h2>
+            <p>Study smarter, understand deeper, and ace your classes</p>
         </div>
 
-        <section class="category" id="visionary">
-            <div class="cat-header">
-                <span class="cat-icon">🎨</span>
-                <div>
-                    <div class="cat-title">The Visionary Path</div>
-                    <div class="cat-desc">Create AI images to visualize your future</div>
+        <div class="gallery" id="academics-gallery">
+            <div class="use-case-card" onclick="showDetail('ap-history')">
+                <div class="card-category academics">Academics</div>
+                <div class="card-title">Create Custom Study Guides</div>
+                <div class="card-desc">Turn your class notes into comprehensive study materials with practice questions and key concept summaries.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">📎 Upload Files</span>
+                    <span class="meta-tag">10 min</span>
                 </div>
             </div>
 
-            <div class="prompt pink">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">8</span> Future Dorm Room</div>
-                    <span class="tag art">Image Gen</span>
-                </div>
-                <p class="prompt-desc">Visualize your dream college space.</p>
-                <div class="prompt-text">Create a photorealistic image of my dream college dorm room:
-- Loft bed with cozy setup underneath
-- High-tech desk with dual monitors, RGB lighting
-- Shelves with books and personal items
-- Window with city skyline view
-
-Golden hour lighting (warm sunset). Style: Boho Chic meets Sci-Fi.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">9</span> Inner Strength Avatar</div>
-                    <span class="tag art">Image Gen</span>
-                </div>
-                <p class="prompt-desc">A superhero version of you.</p>
-                <div class="prompt-text">Create a 3D Pixar-style character representing "Confidence":
-- Superhero version of a high school student
-- Wearing hoodie and headphones
-- Standing in powerful pose
-- Glowing with inner energy
-
-Colors: vibrant purples and golds. Background: magical library with floating books.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt green">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">10</span> Dream Job Office</div>
-                    <span class="tag art">Image Gen</span>
-                </div>
-                <p class="prompt-desc">See yourself in your future career.</p>
-                <div class="prompt-text">Create a hyper-realistic image of my future office as a [YOUR DREAM JOB].
-
-Setting ideas:
-- Corner office overlooking New York City
-- Underwater marine biology lab
-- Music studio with gold records on walls
-- Game design studio with concept art everywhere
-
-8K resolution, cinematic lighting.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt blue">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">11</span> Stress to Art</div>
-                    <span class="tag art">Image Gen</span>
-                </div>
-                <p class="prompt-desc">Transform anxiety into abstract art.</p>
-                <div class="prompt-text">Create an abstract surrealist painting (Salvador Dali style).
-
-Theme: "Stress transforming into Success"
-- LEFT side: chaotic, dark, swirling shapes (anxiety)
-- Gradually morphing toward RIGHT
-- RIGHT side: bright, organized, colorful geometric shapes (peace)
-
-Oil painting style with visible brush strokes.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt orange">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">12</span> Graduation Selfie</div>
-                    <span class="tag art">Image Gen</span>
-                </div>
-                <p class="prompt-desc">Manifest your graduation day.</p>
-                <div class="prompt-text">Create a wide-angle "selfie" of a student at college graduation:
-- Smiling with pure joy
-- Cap and gown
-- Holding diploma up to camera
-- Stadium background (blurry)
-- Confetti in the air
-- Bright sunny day
-
-Photorealistic celebration moment.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt pink">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">13</span> Album Cover</div>
-                    <span class="tag art">Image Gen</span>
-                </div>
-                <p class="prompt-desc">Design your mixtape cover art.</p>
-                <div class="prompt-text">Create album cover for "[YOUR TITLE]"
-
-Vibe (pick one): Lo-fi chill beats / High-energy workout / Emotional RnB / Hard trap
-
-Style (pick one): Retro 80s neon / Anime aesthetic / Minimalist geometric / Graffiti street art
-
-Include artist name "[YOUR NAME]" in stylized font.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-        </section>
-
-        <section class="category" id="mindset">
-            <div class="cat-header">
-                <span class="cat-icon">🧠</span>
-                <div>
-                    <div class="cat-title">The Mindset Shifter</div>
-                    <div class="cat-desc">Reframe your thinking and build resilience</div>
+            <div class="use-case-card" onclick="showDetail('research-presentation')">
+                <div class="card-category academics">Academics</div>
+                <div class="card-title">Turn Research into Presentations</div>
+                <div class="card-desc">Transform your research notes and sources into a structured presentation outline with talking points.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">📎 Upload Files</span>
+                    <span class="meta-tag">15 min</span>
                 </div>
             </div>
 
-            <div class="prompt green">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">14</span> Roast vs Toast</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Get called out, then hyped up.</p>
-                <div class="prompt-text">You are a comedian like Kevin Hart who is also a supportive big sibling.
-
-I am feeling [YOUR FEELING] because I [WHAT HAPPENED].
-
-First, lightly "roast" me (funny, not mean).
-Then pivot to a "toast" - genuine pep talk about why I am going to be fine.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">15</span> Academic Hype Man</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Get pumped for studying like game day.</p>
-                <div class="prompt-text">You are an intense but loving sports coach.
-
-I have a [SUBJECT] test tomorrow and I am tired.
-
-1. Give me 3-step "pre-game routine" to wake up NOW
-2. Write a hype speech I can read in the mirror
-
-Use sports metaphors - studying is preparing for the championship!</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt blue">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">16</span> Goal Breakdown</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Turn overwhelming goals into tiny steps.</p>
-                <div class="prompt-text">You are an expert project manager.
-
-My goal is "[YOUR BIG GOAL]" but it feels too big and scary.
-
-Break it into 5 tiny steps I can do THIS WEEK.
-First step must take less than 5 minutes.
-Make each step so small I would feel silly NOT doing it.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt pink">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">17</span> Main Character Monologue</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">You are the hero of your own movie.</p>
-                <div class="prompt-text">You are a Hollywood screenwriter.
-
-I am at the "All is Lost" moment where everything feels wrong.
-
-Write me a voiceover monologue where I realize this struggle is just the training montage before I succeed.
-
-Make it epic - like when movie music swells and you know the hero is about to win.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt orange">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">18</span> Sleep Menu</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Custom wind-down routines for restless nights.</p>
-                <div class="prompt-text">You are a sleep scientist and wellness DJ.
-
-I cannot sleep - my brain will not shut off about [WHAT IS ON YOUR MIND].
-
-Create a "Sleep Menu" with 3 options:
-- Quick Fix (5 min)
-- Deep Relax (20 min)
-- Total Reset (1 hour)
-
-For each: activity + music/sound + breathing pattern.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt green">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">19</span> Confidence Builder</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Prepare for big moments with affirmations.</p>
-                <div class="prompt-text">You are a life coach for teenagers.
-
-I have [YOUR EVENT] and I am nervous about messing up.
-
-Give me:
-1. 3 things to say to myself DURING the event when nervous
-2. 5 affirmations for tonight before bed
-3. 1 physical "power pose" to do right before
-
-Make it natural, not cheesy.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-        </section>
-
-        <section class="category" id="power">
-            <div class="cat-header">
-                <span class="cat-icon">🚀</span>
-                <div>
-                    <div class="cat-title">Power User</div>
-                    <div class="cat-desc">Advanced techniques to level up</div>
+            <div class="use-case-card" onclick="showDetail('literature-review')">
+                <div class="card-category academics">Academics</div>
+                <div class="card-title">Plan Your Literature Review</div>
+                <div class="card-desc">Organize sources, identify themes, and structure your analysis for research papers.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">📎 Upload Files</span>
+                    <span class="meta-tag">20 min</span>
                 </div>
             </div>
 
-            <div class="prompt">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">20</span> Study Guide Maker</div>
-                    <span class="tag chat">Upload + Chat</span>
+            <div class="use-case-card" onclick="showDetail('verify-stats')">
+                <div class="card-category academics">Academics</div>
+                <div class="card-title">Verify Statistics from Data</div>
+                <div class="card-desc">Double-check calculations, understand statistical concepts, and validate your data analysis.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">📎 Upload Files</span>
+                    <span class="meta-tag">10 min</span>
                 </div>
-                <p class="prompt-desc">Turn notes into complete study guides.</p>
-                <div class="prompt-text">[Upload picture of notes or PDF]
-
-I uploaded my [SUBJECT] notes. Please:
-1. Summarize the 5 most important concepts
-2. Create 10-question quiz (mix of types)
-3. Give answers separately
-4. Suggest what needs more study</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
             </div>
 
-            <div class="prompt blue">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">21</span> Iteration Master</div>
-                    <span class="tag">Any Tool</span>
+            <div class="use-case-card" onclick="showDetail('explain-concepts')">
+                <div class="card-category academics">Academics</div>
+                <div class="card-title">Understand Complex Topics</div>
+                <div class="card-desc">Get clear explanations of difficult concepts with analogies and examples that actually make sense.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">5 min</span>
                 </div>
-                <p class="prompt-desc">Evolve creations through multiple versions.</p>
-                <div class="prompt-text">After getting any result, try these follow-ups:
-
-"Change the color scheme to [NEW COLORS]"
-"Make it more [minimalist/chaotic/futuristic/cozy]"
-"Add [NEW FEATURE]"
-"Make the opposite style version"
-"Design it for [different audience]"
-
-See how far you can push one idea!</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
             </div>
 
-            <div class="prompt green">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">22</span> Interview Simulator</div>
-                    <span class="tag chat">Chat</span>
+            <div class="use-case-card" onclick="showDetail('debate-prep')">
+                <div class="card-category academics">Academics</div>
+                <div class="card-title">Debate Practice with Feedback</div>
+                <div class="card-desc">Prepare arguments, anticipate counterpoints, and practice your delivery for debate tournaments.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">15 min</span>
                 </div>
-                <p class="prompt-desc">Practice interviews with feedback.</p>
-                <div class="prompt-text">You are a tough but fair interviewer for [JOB/COLLEGE].
-
-Practice interview format:
-1. Ask ONE question at a time
-2. Wait for my response
-3. Give feedback: what worked, what to improve, better phrasing
-4. Then next question
-
-Start with: "Tell me about yourself."</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
             </div>
-
-            <div class="prompt pink">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">23</span> Debate Partner</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Prepare to argue any position.</p>
-                <div class="prompt-text">You are a championship debate coach.
-
-I need to argue [POSITION] on [TOPIC].
-
-Give me:
-1. 3 strongest arguments FOR (with evidence)
-2. 3 strongest arguments AGAINST (to prepare counters)
-3. Tough questions I might face
-4. Killer opening statement
-5. Powerful closing</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt orange">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">24</span> Explain Like I am 5</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Understand anything through simple explanations.</p>
-                <div class="prompt-text">You are the world best teacher.
-
-Explain [COMPLEX TOPIC] to me.
-
-Rules:
-- Zero jargon (define any technical terms immediately)
-- Use everyday analogies
-- Give a real-world example I can relate to
-- End with a simple memory trick
-
-First ask my current understanding level.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-
-            <div class="prompt">
-                <div class="prompt-head">
-                    <div class="prompt-name"><span class="num">25</span> Creative Collaborator</div>
-                    <span class="tag chat">Chat</span>
-                </div>
-                <p class="prompt-desc">Develop any idea with AI as partner.</p>
-                <div class="prompt-text">You are a creative partner who builds on ideas.
-
-My idea: [YOUR IDEA]
-
-Do not just say "that is cool." Push it:
-1. How to make it 10x BIGGER?
-2. Different angle I have not thought of?
-3. Smallest first step to make it real?
-4. What could go wrong and how to prevent it?
-5. Ask me 2 questions to develop it more.</div>
-                <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
-            </div>
-        </section>
-
-        <div class="tip">
-            <h3>Remember</h3>
-            <p>AI is not magic - it is a tool. YOU are the creator. The better you describe what you want, the better results you get. Be specific. Be creative. Keep iterating!</p>
         </div>
+
+        <!-- COLLEGE & CAREER SECTION -->
+        <div class="category-header" id="career">
+            <h2>🎯 College & Career</h2>
+            <p>Prepare for your future with confidence</p>
+        </div>
+
+        <div class="gallery" id="career-gallery">
+            <div class="use-case-card" onclick="showDetail('college-interview')">
+                <div class="card-category career">College & Career</div>
+                <div class="card-title">Practice Interviews with Feedback</div>
+                <div class="card-desc">Simulate college admissions or job interviews and get specific feedback to improve your responses.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">20 min</span>
+                </div>
+            </div>
+
+            <div class="use-case-card" onclick="showDetail('career-path')">
+                <div class="card-category career">College & Career</div>
+                <div class="card-title">Plan Your Career Path</div>
+                <div class="card-desc">Explore career options that match your interests and create an actionable roadmap to get there.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">15 min</span>
+                </div>
+            </div>
+
+            <div class="use-case-card" onclick="showDetail('scholarship-research')">
+                <div class="card-category career">College & Career</div>
+                <div class="card-title">Research Scholarship Opportunities</div>
+                <div class="card-desc">Get help identifying scholarships you qualify for and organizing your application strategy.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">🌐 Web Search</span>
+                    <span class="meta-tag">15 min</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUILDER SECTION -->
+        <div class="category-header" id="builder">
+            <h2>🛠️ Builder</h2>
+            <p>Create tools and projects without coding experience</p>
+        </div>
+
+        <div class="gallery" id="builder-gallery">
+            <div class="use-case-card" onclick="showDetail('custom-webpage')">
+                <div class="card-category builder">Builder</div>
+                <div class="card-title">Create a Custom Webpage</div>
+                <div class="card-desc">Build a personal portfolio, club website, or project showcase with no coding required.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">⚡ Artifacts</span>
+                    <span class="meta-tag">15 min</span>
+                </div>
+            </div>
+
+            <div class="use-case-card" onclick="showDetail('study-tools')">
+                <div class="card-category builder">Builder</div>
+                <div class="card-title">Build Interactive Study Tools</div>
+                <div class="card-desc">Create flashcard apps, quiz generators, or study timers customized for your needs.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">⚡ Artifacts</span>
+                    <span class="meta-tag">10 min</span>
+                </div>
+            </div>
+
+            <div class="use-case-card" onclick="showDetail('diagram-tools')">
+                <div class="card-category builder">Builder</div>
+                <div class="card-title">Build Interactive Diagrams</div>
+                <div class="card-desc">Create visual learning tools like interactive timelines, process diagrams, or concept maps.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">⚡ Artifacts</span>
+                    <span class="meta-tag">10 min</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERSONAL GROWTH SECTION -->
+        <div class="category-header" id="personal">
+            <h2>💪 Personal Growth</h2>
+            <p>Build habits, set goals, and level up your life</p>
+        </div>
+
+        <div class="gallery" id="personal-gallery">
+            <div class="use-case-card" onclick="showDetail('bucket-list')">
+                <div class="card-category personal">Personal Growth</div>
+                <div class="card-title">Build a Custom Bucket List</div>
+                <div class="card-desc">Create a personalized list of experiences and goals with actionable steps to achieve them.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">10 min</span>
+                </div>
+            </div>
+
+            <div class="use-case-card" onclick="showDetail('health-exercise')">
+                <div class="card-category personal">Personal Growth</div>
+                <div class="card-title">Create Health & Exercise Plans</div>
+                <div class="card-desc">Design workout routines and healthy habits that fit your schedule and goals.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">10 min</span>
+                </div>
+            </div>
+
+            <div class="use-case-card" onclick="showDetail('gift-ideas')">
+                <div class="card-category personal">Personal Growth</div>
+                <div class="card-title">Thoughtful Gift Ideas</div>
+                <div class="card-desc">Get personalized gift suggestions based on someone's interests, your budget, and the occasion.</div>
+                <div class="card-meta">
+                    <span class="meta-tag">💬 Chat</span>
+                    <span class="meta-tag">5 min</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============== DETAIL VIEWS ============== -->
+
+        <!-- AP History Study Guide -->
+        <div class="use-case-detail" id="detail-ap-history">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('ap-history')">← Back to all use cases</button>
+                <h1 class="detail-title">Create Custom Study Guides</h1>
+                <p class="detail-desc">Upload your class notes, textbook chapters, or lecture slides and Claude will help you create a comprehensive study guide with key concepts, practice questions, and memory aids.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Academics
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        10 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        File Upload, Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Upload your materials</div>
+                </div>
+                <div class="step-content">
+                    <p>Start by uploading the materials you want to study. This could be photos of handwritten notes, a PDF of a textbook chapter, or slides from class.</p>
+                    <div class="context-section">
+                        <div class="context-title">What to upload</div>
+                        <div class="context-item">
+                            <span class="context-icon">📄</span>
+                            Class notes (photos or typed)
+                        </div>
+                        <div class="context-item">
+                            <span class="context-icon">📚</span>
+                            Textbook chapters (PDF)
+                        </div>
+                        <div class="context-item">
+                            <span class="context-icon">🎯</span>
+                            Lecture slides or handouts
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">Tell Claude what you need</div>
+                </div>
+                <div class="step-content">
+                    <p>Be specific about what kind of study guide will help you most. Mention your test format if you know it.</p>
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I uploaded my AP US History notes on the Civil War era (1850-1865). I have a test on Friday that will include multiple choice and one essay question.
+
+Please create a study guide that includes:
+1. The 10 most important concepts I need to know
+2. Key dates and events in chronological order
+3. Important figures and their significance
+4. 15 practice multiple choice questions with answers
+5. 2 potential essay prompts with outline answers
+6. Memory tricks for the harder concepts</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">3</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <p>Claude analyzes your materials and creates a structured study guide tailored to your test format.</p>
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>📚 AP US History Study Guide: Civil War Era (1850-1865)</h4>
+
+                            <h4>Top 10 Concepts You Must Know:</h4>
+                            <ul>
+                                <li><strong>Compromise of 1850</strong> - Series of laws attempting to resolve slavery disputes; included Fugitive Slave Act</li>
+                                <li><strong>Kansas-Nebraska Act (1854)</strong> - Allowed popular sovereignty, led to "Bleeding Kansas"</li>
+                                <li><strong>Dred Scott Decision (1857)</strong> - Supreme Court ruled enslaved people weren't citizens, couldn't sue</li>
+                            </ul>
+                            <p><em>[Continues with 7 more key concepts, chronological timeline, 15 practice questions, essay outlines, and memory tricks like "CAUSES: Compromise, Abolition, Underground Railroad, Sectionalism, Economics, States' rights"]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Research to Presentation -->
+        <div class="use-case-detail" id="detail-research-presentation">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('research-presentation')">← Back to all use cases</button>
+                <h1 class="detail-title">Turn Research into Presentations</h1>
+                <p class="detail-desc">Transform your research notes, articles, and sources into a well-structured presentation outline with slide suggestions and talking points.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Academics
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        15 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        File Upload, Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Gather your research</div>
+                </div>
+                <div class="step-content">
+                    <p>Upload your research materials - this could be notes, article PDFs, or a document with your sources and key points.</p>
+                    <div class="context-section">
+                        <div class="context-title">Good materials to include</div>
+                        <div class="context-item">
+                            <span class="context-icon">📝</span>
+                            Research notes with main arguments
+                        </div>
+                        <div class="context-item">
+                            <span class="context-icon">📊</span>
+                            Data or statistics you want to include
+                        </div>
+                        <div class="context-item">
+                            <span class="context-icon">📖</span>
+                            Source articles or summaries
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">Describe your presentation needs</div>
+                </div>
+                <div class="step-content">
+                    <p>Tell Claude about your assignment requirements, audience, and time limit.</p>
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I uploaded my research on climate change impacts on coastal cities. I need to create a 10-minute presentation for my Environmental Science class.
+
+Please help me:
+1. Organize this into a logical presentation flow (intro, 3-4 main sections, conclusion)
+2. Suggest what should go on each slide (keep text minimal)
+3. Write talking points for each slide (what I should SAY, not show)
+4. Identify the 2-3 strongest statistics to highlight
+5. Suggest a compelling opening hook
+6. Create a strong call-to-action for the conclusion</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">3</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <p>Claude provides a complete presentation structure with slide-by-slide guidance.</p>
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>🎤 Presentation Outline: Climate Change & Coastal Cities</h4>
+
+                            <h4>Opening Hook (Slide 1):</h4>
+                            <p><strong>On slide:</strong> Single image of Miami skyline with waterline overlay showing 2050 projection</p>
+                            <p><strong>Say:</strong> "By the time we're 40, this could be underwater. Today I'll show you why, and what we can do about it."</p>
+
+                            <h4>Key Statistics to Highlight:</h4>
+                            <ul>
+                                <li>800 million people live in coastal cities vulnerable to rising seas</li>
+                                <li>Sea levels could rise 1-4 feet by 2100</li>
+                            </ul>
+                            <p><em>[Continues with complete slide-by-slide breakdown, talking points, and conclusion]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Literature Review -->
+        <div class="use-case-detail" id="detail-literature-review">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('literature-review')">← Back to all use cases</button>
+                <h1 class="detail-title">Plan Your Literature Review</h1>
+                <p class="detail-desc">Organize your sources, identify common themes, and structure your analysis for research papers and essays.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Academics
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        20 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        File Upload, Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Compile your sources</div>
+                </div>
+                <div class="step-content">
+                    <p>Upload PDFs of your sources, or create a document listing your sources with brief summaries of each.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">Ask Claude to analyze</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I'm writing a research paper on the effects of social media on teen mental health. I've uploaded summaries of 8 sources I found.
+
+Please help me:
+1. Identify the major themes across these sources
+2. Note where sources agree vs. disagree
+3. Find any gaps in my research (what perspectives am I missing?)
+4. Suggest how to organize these sources in my literature review
+5. Create an outline for a literature review that flows logically</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">3</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>📚 Literature Review Analysis</h4>
+
+                            <h4>Major Themes Identified:</h4>
+                            <ul>
+                                <li><strong>Theme 1: Comparison and self-esteem</strong> - 5 of your sources discuss how social comparison affects self-image</li>
+                                <li><strong>Theme 2: Sleep disruption</strong> - 3 sources link phone use to poor sleep quality</li>
+                                <li><strong>Theme 3: Connection vs. isolation</strong> - Sources disagree here - some say it helps lonely teens connect, others say it increases loneliness</li>
+                            </ul>
+
+                            <h4>Research Gap:</h4>
+                            <p>Your sources focus on negative effects. Consider adding 1-2 sources on potential benefits or protective factors.</p>
+                            <p><em>[Continues with detailed outline structure]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Verify Statistics -->
+        <div class="use-case-detail" id="detail-verify-stats">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('verify-stats')">← Back to all use cases</button>
+                <h1 class="detail-title">Verify Statistics from Data</h1>
+                <p class="detail-desc">Double-check your calculations, understand statistical concepts, and make sure your data analysis is correct.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Academics
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        10 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        File Upload, Analysis
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Upload your data</div>
+                </div>
+                <div class="step-content">
+                    <p>Share your spreadsheet, data table, or the calculations you've already done.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">Ask for verification</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I collected survey data for my psychology class project on study habits. I calculated that:
+- Mean study hours per week: 12.5
+- Standard deviation: 4.2
+- Correlation between study hours and GPA: 0.67
+
+I uploaded my raw data. Can you:
+1. Verify my calculations are correct
+2. Explain what the correlation of 0.67 actually means in plain English
+3. Tell me if there are any outliers affecting my results
+4. Suggest the best way to present this in my paper</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">3</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>📊 Statistical Verification</h4>
+
+                            <h4>Your Calculations:</h4>
+                            <ul>
+                                <li>✅ Mean of 12.5 hours is correct</li>
+                                <li>⚠️ Standard deviation should be 4.38 (you may have rounded during calculation)</li>
+                                <li>✅ Correlation of 0.67 is correct</li>
+                            </ul>
+
+                            <h4>What 0.67 Correlation Means:</h4>
+                            <p>This is a "moderately strong positive correlation." In plain English: students who study more tend to have higher GPAs, and this relationship is fairly consistent (but not perfect). About 45% of the variation in GPA can be explained by study hours.</p>
+                            <p><em>[Continues with outlier analysis and presentation suggestions]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Explain Complex Topics -->
+        <div class="use-case-detail" id="detail-explain-concepts">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('explain-concepts')">← Back to all use cases</button>
+                <h1 class="detail-title">Understand Complex Topics</h1>
+                <p class="detail-desc">Get clear explanations of difficult concepts with analogies and examples that actually make sense to you.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Academics
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        5 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Describe what's confusing you</div>
+                </div>
+                <div class="step-content">
+                    <p>Be specific about what you don't understand and what you already know about the topic.</p>
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I'm in AP Chemistry and I don't understand electron orbitals. My teacher talked about s, p, d, f orbitals and showed those weird shapes, but I don't get:
+- Why do electrons go into specific orbitals?
+- What do the shapes actually mean?
+- How does this connect to the periodic table?
+
+Please explain like I understand basic atomic structure (protons, neutrons, electrons) but nothing about quantum stuff. Use analogies that make sense.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>🔬 Electron Orbitals Explained</h4>
+
+                            <p><strong>Think of it like an apartment building:</strong></p>
+                            <p>Imagine electrons are tenants and the atom is an apartment building. Electrons don't just float anywhere - they live in specific "apartments" (orbitals) on specific "floors" (energy levels).</p>
+
+                            <h4>Why specific orbitals?</h4>
+                            <p>Just like you can't live on floor 2.5 of a building, electrons can only exist at certain energy levels. They fill the lowest "rent" apartments first (closest to nucleus) before moving to higher floors...</p>
+
+                            <h4>What the shapes mean:</h4>
+                            <p>The weird shapes show WHERE you're most likely to find the electron. It's like a heat map of "electron hangout spots"...</p>
+                            <p><em>[Continues with periodic table connection and memory tricks]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Debate Practice -->
+        <div class="use-case-detail" id="detail-debate-prep">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('debate-prep')">← Back to all use cases</button>
+                <h1 class="detail-title">Debate Practice with Feedback</h1>
+                <p class="detail-desc">Prepare arguments for both sides, anticipate counterpoints, and practice your delivery with real-time feedback.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Academics
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        15 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Set up your debate topic</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I have a debate tournament next week. My topic is "Social media does more harm than good for teenagers" and I'm arguing the PRO side (that it DOES cause more harm).
+
+Please help me prepare:
+1. Give me 3 strong arguments with evidence
+2. Predict the 3 best arguments my opponent will use
+3. Give me rebuttals for each of their arguments
+4. Write a powerful opening statement (1 minute)
+5. Write a closing statement that ties everything together
+
+Then let's practice - you play my opponent and challenge my arguments.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">Practice rounds</div>
+                </div>
+                <div class="step-content">
+                    <p>After getting your arguments, practice by having Claude challenge you.</p>
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Follow-up Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">Now let's do a practice round. You be my opponent arguing the CON side.
+
+Hit me with your best opening argument, then I'll respond. After my response, give me feedback on:
+- Was my rebuttal effective?
+- What could I improve?
+- Any logical weaknesses you could exploit?
+
+Let's go!</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- College Interview Practice -->
+        <div class="use-case-detail" id="detail-college-interview">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('college-interview')">← Back to all use cases</button>
+                <h1 class="detail-title">Practice Interviews with Feedback</h1>
+                <p class="detail-desc">Simulate college admissions interviews, scholarship interviews, or job interviews with specific feedback to improve your responses.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        College & Career
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        20 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Set up your interview</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I have a college admissions interview for Cornell University's Engineering program next week. I'm nervous and want to practice.
+
+About me:
+- I'm interested in biomedical engineering
+- I volunteered at a hospital and built a prototype device for physical therapy
+- I'm president of my school's robotics club
+- My GPA is 3.8
+
+Please conduct a realistic interview:
+1. Ask me ONE question at a time
+2. Wait for my response before asking the next question
+3. After each response, give me honest feedback:
+   - What was strong about my answer
+   - What could be improved
+   - A better way to phrase something if needed
+4. Ask follow-up questions like a real interviewer would
+
+Start with "Tell me about yourself and why Cornell Engineering."</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude does</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <p><em>*In interviewer mode*</em></p>
+                            <p>Welcome! Thanks for taking the time to speak with me today. I've had a chance to review your application and I'm excited to learn more about you.</p>
+                            <p><strong>Tell me about yourself and why you're interested in Cornell's Engineering program specifically.</strong></p>
+                            <p><em>[Waits for your response, then provides feedback like:]</em></p>
+                            <p><strong>Feedback on your response:</strong></p>
+                            <ul>
+                                <li>✅ Strong: You connected your hospital volunteer work to your interest in biomedical engineering</li>
+                                <li>📝 Improve: You could be more specific about WHY Cornell - mention a specific professor, lab, or program</li>
+                                <li>💡 Better phrasing: Instead of "I want to help people," try "I want to develop devices that restore mobility to stroke patients"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Career Path Planning -->
+        <div class="use-case-detail" id="detail-career-path">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('career-path')">← Back to all use cases</button>
+                <h1 class="detail-title">Plan Your Career Path</h1>
+                <p class="detail-desc">Explore career options that match your interests and create an actionable roadmap with steps you can take now.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        College & Career
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        15 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Share your interests and situation</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I'm a junior in high school trying to figure out what career to pursue. Here's what I know about myself:
+
+Interests:
+- I love editing videos and making content
+- I'm good at explaining things to people
+- I like technology but I'm not super into coding
+- I want to make good money but also do something meaningful
+
+What I don't want:
+- Sitting in an office all day
+- A job where I'm doing the same thing every day
+
+Can you:
+1. Suggest 5 careers that might fit me (some I might not have heard of)
+2. For each career, tell me: what they actually do day-to-day, salary range, and education needed
+3. Pick the one you think fits me best and create a roadmap of what I should do NOW (in high school) and in college to get there</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>🎯 5 Careers That Match Your Profile</h4>
+
+                            <h4>1. UX Designer</h4>
+                            <p><strong>Day-to-day:</strong> Design how apps and websites work, interview users, create prototypes, present to teams</p>
+                            <p><strong>Salary:</strong> $70K-$130K</p>
+                            <p><strong>Education:</strong> Bachelor's (any field) + portfolio</p>
+
+                            <h4>2. Corporate Trainer / Learning Designer</h4>
+                            <p><strong>Day-to-day:</strong> Create training videos, teach employees new skills, design courses</p>
+                            <p><strong>Salary:</strong> $55K-$95K</p>
+                            <p><strong>Education:</strong> Bachelor's in Communications, Education, or related</p>
+
+                            <p><em>[Continues with 3 more options and detailed roadmap]</em></p>
+
+                            <h4>📍 Your Roadmap (Best Fit: UX Designer)</h4>
+                            <p><strong>This Summer:</strong> Take free Figma tutorials, redesign an app you use daily as practice...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Scholarship Research -->
+        <div class="use-case-detail" id="detail-scholarship-research">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('scholarship-research')">← Back to all use cases</button>
+                <h1 class="detail-title">Research Scholarship Opportunities</h1>
+                <p class="detail-desc">Get help identifying scholarships that match your profile and organize your application strategy.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        College & Career
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        15 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat, Web Search
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Share your profile</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I need help finding scholarships I might qualify for. Here's my profile:
+
+- First-generation college student
+- GPA: 3.6
+- Interested in studying nursing
+- Live in New York
+- African American female
+- Involved in: volunteer at local hospital, church youth group leader
+- Family income: under $50,000
+
+Can you:
+1. Search for scholarships that match my profile
+2. Organize them by deadline (soonest first)
+3. Tell me which ones I have the best shot at
+4. Create a calendar of deadlines and what each one requires</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>🎓 Scholarships Matching Your Profile</h4>
+
+                            <h4>High Match (You're a strong candidate):</h4>
+                            <ul>
+                                <li><strong>National Black Nurses Association Scholarship</strong> - $1,000-$6,000 - Deadline: April 15</li>
+                                <li><strong>UNCF Scholarships</strong> - Varies - Multiple deadlines</li>
+                                <li><strong>Gates Scholarship</strong> - Full ride - Deadline: September</li>
+                            </ul>
+
+                            <h4>📅 Your Application Calendar:</h4>
+                            <p><strong>February:</strong> Start Gates Scholarship essays (500 words on community service)</p>
+                            <p><strong>March:</strong> NBNA application + 2 recommendation letters needed</p>
+                            <p><em>[Continues with detailed timeline]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Custom Webpage -->
+        <div class="use-case-detail" id="detail-custom-webpage">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('custom-webpage')">← Back to all use cases</button>
+                <h1 class="detail-title">Create a Custom Webpage</h1>
+                <p class="detail-desc">Build a personal portfolio, club website, or project showcase - no coding experience needed.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Builder
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        15 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Artifacts
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Describe what you want</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I want to create a personal portfolio website to share with colleges. I have no coding experience.
+
+Please create a single-page website that includes:
+- A header with my name "Marcus Johnson" and a tagline
+- An "About Me" section (I'll fill in the text later)
+- A "Projects" section with 3 cards for my projects
+- A "Skills" section showing my skills visually
+- Contact information at the bottom
+
+Style: Modern, clean, professional. Dark mode with blue accents.
+Make it look impressive but not over-the-top.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <p>Claude generates a complete, working website as an artifact that you can preview, edit, and download.</p>
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude creates an interactive artifact</div>
+                        <div class="response-content">
+                            <p>Claude will create a fully functional HTML/CSS website that you can:</p>
+                            <ul>
+                                <li><strong>Preview</strong> - See exactly how it looks</li>
+                                <li><strong>Edit</strong> - Ask Claude to change colors, add sections, etc.</li>
+                                <li><strong>Download</strong> - Get the HTML file to host anywhere</li>
+                            </ul>
+                            <p>Just say "Make the header bigger" or "Change the blue to green" and Claude will update it instantly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Study Tools -->
+        <div class="use-case-detail" id="detail-study-tools">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('study-tools')">← Back to all use cases</button>
+                <h1 class="detail-title">Build Interactive Study Tools</h1>
+                <p class="detail-desc">Create custom flashcard apps, quiz generators, or study timers tailored to your learning style.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Builder
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        10 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Artifacts
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Tell Claude what you need</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">Create an interactive flashcard app for studying Spanish vocabulary.
+
+Features I need:
+- Click to flip cards and see the answer
+- "Got it" and "Need practice" buttons to sort cards
+- Shows my progress (how many I've mastered)
+- Focuses more on cards I marked "Need practice"
+- Include these 10 vocabulary words: [list your words]
+
+Style: Clean and simple, not distracting. Maybe a calming green theme.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude creates an interactive artifact</div>
+                        <div class="response-content">
+                            <p>Claude builds a fully working flashcard app that runs right in the chat. Features include:</p>
+                            <ul>
+                                <li>Click-to-flip animation showing Spanish → English</li>
+                                <li>Progress bar tracking mastered cards</li>
+                                <li>Smart repetition (shows difficult cards more often)</li>
+                                <li>Your custom vocabulary loaded and ready</li>
+                            </ul>
+                            <p>Ask Claude to add more words, change the design, or add new features like a timer!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Diagram Tools -->
+        <div class="use-case-detail" id="detail-diagram-tools">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('diagram-tools')">← Back to all use cases</button>
+                <h1 class="detail-title">Build Interactive Diagrams</h1>
+                <p class="detail-desc">Create visual learning tools like interactive timelines, process flowcharts, or concept maps.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Builder
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        10 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Artifacts
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Describe your diagram</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I'm studying for AP Biology and need to understand cellular respiration. Create an interactive diagram that shows:
+
+1. The 3 main stages (Glycolysis, Krebs Cycle, Electron Transport Chain)
+2. Where each stage happens in the cell
+3. What goes IN and what comes OUT of each stage
+4. Click on each stage to see more details
+
+Make it visually clear with different colors for each stage. I'm a visual learner so make it look like a real cell diagram, not just boxes.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude creates an interactive artifact</div>
+                        <div class="response-content">
+                            <p>Claude generates an interactive cell diagram where you can:</p>
+                            <ul>
+                                <li>See the mitochondria with labeled regions</li>
+                                <li>Click on each stage to expand details</li>
+                                <li>Hover over arrows to see inputs/outputs</li>
+                                <li>Toggle a "quiz mode" to test yourself</li>
+                            </ul>
+                            <p>Want to add the ATP count or make it animated? Just ask!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Bucket List -->
+        <div class="use-case-detail" id="detail-bucket-list">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('bucket-list')">← Back to all use cases</button>
+                <h1 class="detail-title">Build a Custom Bucket List</h1>
+                <p class="detail-desc">Create a personalized list of goals and experiences with realistic plans to actually achieve them.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Personal Growth
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        10 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Share your interests and dreams</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">Help me create a bucket list for my last 2 years of high school and first year of college.
+
+About me:
+- I love music (play guitar, want to learn piano)
+- Interested in travel but haven't been many places
+- Want to push myself out of my comfort zone
+- I have a part-time job (limited budget)
+- I'm kind of shy but want to meet more people
+
+Create a bucket list that includes:
+- Things I can do for FREE or cheap
+- At least one thing that scares me
+- Mix of solo activities and social ones
+- For each item, give me ONE small first step I can take this week</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>🎯 Your High School → College Bucket List</h4>
+
+                            <h4>Music & Creativity:</h4>
+                            <ul>
+                                <li>☐ Learn 3 songs on piano (FREE YouTube tutorials) <br><em>This week: Download a piano app and learn C major scale</em></li>
+                                <li>☐ Perform at an open mic night 😰 <br><em>This week: Find 3 open mic nights in your area and save the dates</em></li>
+                            </ul>
+
+                            <h4>Adventure & Travel:</h4>
+                            <ul>
+                                <li>☐ Take a solo day trip somewhere new <br><em>This week: Pick a town within 1 hour and research one thing to see there</em></li>
+                            </ul>
+                            <p><em>[Continues with full categorized list and actionable first steps]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Health & Exercise -->
+        <div class="use-case-detail" id="detail-health-exercise">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('health-exercise')">← Back to all use cases</button>
+                <h1 class="detail-title">Create Health & Exercise Plans</h1>
+                <p class="detail-desc">Design workout routines and healthy habits that fit your schedule, equipment, and goals.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Personal Growth
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        10 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Share your situation and goals</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I want to start working out but I don't have a gym membership and I'm a total beginner.
+
+My situation:
+- I have 20-30 minutes before school (6:30 AM)
+- No equipment except a yoga mat
+- Goal: Get stronger and have more energy
+- I get bored easily with repetitive routines
+
+Create a 4-week workout plan that:
+- Uses only bodyweight exercises
+- Has different workouts each day (not boring)
+- Starts easy and gets harder each week
+- Includes clear instructions for each exercise
+- Takes exactly 20 minutes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>💪 Your 4-Week Morning Workout Plan</h4>
+
+                            <h4>Week 1: Foundation (Building Habits)</h4>
+                            <p><strong>Monday - Push Focus (20 min)</strong></p>
+                            <ul>
+                                <li>2 min: Arm circles + jumping jacks warmup</li>
+                                <li>3 rounds of: 8 wall push-ups, 10 chair dips, 30 sec plank</li>
+                                <li>2 min: Stretching</li>
+                            </ul>
+
+                            <p><strong>Wednesday - Legs Focus (20 min)</strong></p>
+                            <ul>
+                                <li>2 min: High knees + leg swings warmup</li>
+                                <li>3 rounds of: 10 squats, 8 lunges each leg, 20 calf raises</li>
+                            </ul>
+                            <p><em>[Continues with full 4-week progressive plan with exercise descriptions]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
+        <!-- Gift Ideas -->
+        <div class="use-case-detail" id="detail-gift-ideas">
+            <div class="detail-header">
+                <button class="back-btn" onclick="hideDetail('gift-ideas')">← Back to all use cases</button>
+                <h1 class="detail-title">Thoughtful Gift Ideas</h1>
+                <p class="detail-desc">Get personalized gift suggestions based on someone's interests, your budget, and the occasion.</p>
+                <div class="detail-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Category</span>
+                        Personal Growth
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Time</span>
+                        5 minutes
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Features Used</span>
+                        Chat
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">1</div>
+                    <div class="step-title">Describe the person and occasion</div>
+                </div>
+                <div class="step-content">
+                    <div class="prompt-box">
+                        <div class="prompt-box-header">
+                            <span class="prompt-box-title">Example Prompt</span>
+                            <button class="copy-btn" onclick="copyText(this)">Copy</button>
+                        </div>
+                        <div class="prompt-text">I need a gift idea for my mom's birthday. My budget is $30.
+
+About her:
+- She's always stressed and never takes time for herself
+- Loves gardening and cooking
+- Just started a new job
+- Always cold (lives in blankets)
+- Drinks coffee every morning
+
+What she already has: Plenty of mugs, a Kindle, gardening gloves
+
+Give me 5 thoughtful gift ideas that:
+- Show I actually thought about HER specifically
+- Aren't generic "mom gifts"
+- Stay in my budget
+- Include at least one DIY option if I want to make something</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-num">2</div>
+                    <div class="step-title">What Claude creates</div>
+                </div>
+                <div class="step-content">
+                    <div class="response-box">
+                        <div class="response-header">✨ Claude's Response</div>
+                        <div class="response-content">
+                            <h4>🎁 Personalized Gift Ideas for Your Mom</h4>
+
+                            <h4>1. Heated Throw Blanket (~$25-30)</h4>
+                            <p>Since she's always cold AND stressed from her new job, this is self-care + practical. Look for one with auto-shutoff.</p>
+
+                            <h4>2. "Garden Day" Experience (DIY - ~$15)</h4>
+                            <p>Create a coupon booklet: "Redeemable for one afternoon where I help you in the garden, you teach me something, and we make dinner together with what we grow."</p>
+
+                            <h4>3. High-Quality Coffee Subscription (~$20/month)</h4>
+                            <p>Since she drinks coffee daily but probably buys the same thing - one month of specialty coffee delivered...</p>
+                            <p><em>[Continues with 2 more personalized ideas with reasoning]</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://claude.ai/new" target="_blank" class="try-btn">Try it in Claude →</a>
+        </div>
+
     </div>
 
     <div class="footer">
-        <p>Made with love for Upward Bound Rochester</p>
+        <p>Made with ❤️ for Upward Bound Rochester</p>
         <p>Questions? <a href="mailto:kevin@douglassleadershipacademy.org">kevin@douglassleadershipacademy.org</a></p>
-        <p style="margin-top:0.75rem;opacity:0.5;font-size:0.75rem;">Digital Zen Workshop - January 2025</p>
+        <p style="margin-top:1rem;opacity:0.5;font-size:0.75rem;">Upward Bound AI Toolkit - January 2025</p>
     </div>
 
     <script>
-        function copyPrompt(btn){var t=btn.closest('.prompt').querySelector('.prompt-text').innerText;navigator.clipboard.writeText(t).then(function(){btn.innerHTML='Copied!';btn.classList.add('copied');setTimeout(function(){btn.innerHTML='Copy';btn.classList.remove('copied')},2000)})}
-        document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(a.getAttribute('href'));var o=document.querySelector('.header').offsetHeight+document.querySelector('.nav').offsetHeight+20;window.scrollTo({top:t.offsetTop-o,behavior:'smooth'})})})
+        function showDetail(id) {
+            // Hide all galleries and show the detail
+            document.querySelectorAll('.gallery').forEach(g => g.style.display = 'none');
+            document.querySelectorAll('.category-header').forEach(h => h.style.display = 'none');
+            document.querySelectorAll('.use-case-detail').forEach(d => d.classList.remove('active'));
+            document.getElementById('detail-' + id).classList.add('active');
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function hideDetail(id) {
+            document.getElementById('detail-' + id).classList.remove('active');
+            document.querySelectorAll('.gallery').forEach(g => g.style.display = 'grid');
+            document.querySelectorAll('.category-header').forEach(h => h.style.display = 'block');
+        }
+
+        function copyText(btn) {
+            const promptBox = btn.closest('.prompt-box');
+            const text = promptBox.querySelector('.prompt-text').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    const navHeight = document.querySelector('.nav').offsetHeight;
+                    window.scrollTo({
+                        top: target.offsetTop - navHeight - 20,
+                        behavior: 'smooth'
+                    });
+                }
+                // Update active nav
+                document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', function() {
+            const sections = ['academics', 'career', 'builder', 'personal'];
+            const navHeight = document.querySelector('.nav').offsetHeight;
+
+            for (let i = sections.length - 1; i >= 0; i--) {
+                const section = document.getElementById(sections[i]);
+                if (section && window.scrollY >= section.offsetTop - navHeight - 100) {
+                    document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+                    document.querySelector(`.nav a[href="#${sections[i]}"]`).classList.add('active');
+                    break;
+                }
+            }
+        });
     </script>
 </body>
 </html>
